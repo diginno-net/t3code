@@ -8,6 +8,7 @@ import {
   countBuckets,
   groupInboxRows,
   inboxBucketOf,
+  matchesInboxQuery,
   rankProjectChips,
   stepSelection,
 } from "./inboxViews.logic";
@@ -68,5 +69,22 @@ describe("stepSelection", () => {
     expect(stepSelection(["a", "b", "c"], "a", -1)).toBe("a");
     expect(stepSelection(["a", "b", "c"], "a", 1)).toBe("b");
     expect(stepSelection([], "a", 1)).toBeNull();
+  });
+});
+
+describe("matchesInboxQuery", () => {
+  const [row] = buildInboxRows([makeThreadFixture({ title: "Sửa lỗi đăng nhập" })]);
+  const project = { title: "Kế toán", workspaceRoot: "/Users/me/code/ke-toan-app" };
+
+  it("finds a row by project name, folder or thread title without diacritics", () => {
+    expect(matchesInboxQuery(row!, project, "ke toan")).toBe(true);
+    expect(matchesInboxQuery(row!, project, "toan-app")).toBe(true);
+    expect(matchesInboxQuery(row!, project, "dang nhap")).toBe(true);
+    expect(matchesInboxQuery(row!, project, "  ")).toBe(true);
+  });
+
+  it("needs every word to match", () => {
+    expect(matchesInboxQuery(row!, project, "ke toan payroll")).toBe(false);
+    expect(matchesInboxQuery(row!, undefined, "ke toan")).toBe(false);
   });
 });

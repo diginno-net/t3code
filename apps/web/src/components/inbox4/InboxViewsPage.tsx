@@ -1,7 +1,7 @@
 import type { EnvironmentProject } from "@t3tools/client-runtime/state/models";
-import { useNavigate } from "@tanstack/react-router";
+import { useNavigate, useRouter } from "@tanstack/react-router";
 import { T, useGT, useMessages, Var } from "gt-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { ProjectFavicon } from "~/components/ProjectFavicon";
 import { resolveThreadStatusPill } from "~/components/Sidebar.logic";
@@ -10,6 +10,7 @@ import { WorkspaceBreadcrumb, WorkspaceBreadcrumbItem } from "~/components/Works
 import { WorkspacePageContainer } from "~/components/WorkspacePageContainer";
 import { WorkspacePageHeader } from "~/components/WorkspacePageHeader";
 import { Button } from "~/components/ui/button";
+import { Input } from "~/components/ui/input";
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "~/components/ui/empty";
 import { Kbd } from "~/components/ui/kbd";
 import { SidebarInset } from "~/components/ui/sidebar";
@@ -34,6 +35,7 @@ import {
   INBOX_VIEW_LABEL,
   INBOX_VIEWS,
   inboxProjectKey,
+  matchesInboxQuery,
   rankProjectChips,
   stepSelection,
   type InboxBucket,
@@ -114,6 +116,8 @@ export function InboxViewsPage() {
   const gt = useGT();
   const messages = useMessages();
   const navigate = useNavigate();
+  const router = useRouter();
+  const searchRef = useRef<HTMLInputElement>(null);
   const threads = useQuietThreadShells();
   const projects = useProjects();
   const nowMs = Date.parse(useNowMinute());
@@ -123,6 +127,7 @@ export function InboxViewsPage() {
   const [projectFilter, setProjectFilter] = useState<string | null>(null);
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
   const [readLimit, setReadLimit] = useState(INBOX_READ_PAGE);
+  const [query, setQuery] = useState("");
 
   const projectByKey = new Map(
     projects.map((project) => [
@@ -133,7 +138,11 @@ export function InboxViewsPage() {
   const noProject = gt`No project`;
   const projectTitle = (key: string) => projectByKey.get(key)?.title ?? noProject;
 
-  const rows = buildInboxRows(threads);
+  const allRows = buildInboxRows(threads);
+  const rows =
+    query.trim() === ""
+      ? allRows
+      : allRows.filter((row) => matchesInboxQuery(row, projectByKey.get(row.projectKey), query));
   const scopedRows =
     projectFilter === null ? rows : rows.filter((row) => row.projectKey === projectFilter);
   const counts = countBuckets(scopedRows);
@@ -148,6 +157,10 @@ export function InboxViewsPage() {
       params: { environmentId: row.thread.environmentId, threadId: row.thread.id },
     });
   };
+  const closePage = () => {
+    if (router.history.canGoBack()) router.history.back();
+    else void navigate({ to: "/" });
+  };
   const changeView = (next: InboxView) => {
     setView(next);
     globalThis.localStorage?.setItem(VIEW_STORAGE_KEY, next);
@@ -159,6 +172,11 @@ export function InboxViewsPage() {
       if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
       if (isTypingTarget(event.target) || isCommandPaletteOpen()) return;
       const key = event.key.toLowerCase();
+      if (key === "/") {
+        event.preventDefault();
+        searchRef.current?.focus();
+        return;
+      }
       const viewIndex = ["1", "2", "3", "4"].indexOf(key);
       if (viewIndex !== -1) {
         changeView(INBOX_VIEWS[viewIndex] ?? "list");
@@ -186,6 +204,8 @@ export function InboxViewsPage() {
         openRow(row);
       } else if (event.key === "Escape" && selectedKey !== null) {
         setSelectedKey(null);
+      } else if (event.key === "Escape") {
+        closePage();
       } else {
         return;
       }
@@ -494,6 +514,29 @@ export function InboxViewsPage() {
               ))}
             </div>
 
+            <Input
+              ref={searchRef}
+              type="search"
+              size="sm"
+              value={query}
+              aria-label={gt`Search by project, folder or thread`}
+              placeholder={gt`Search by project, folder or thread`}
+              onChange={(event) => {
+                setQuery(event.target.value);
+                setSelectedKey(null);
+              }}
+              onKeyDown={(event) => {
+                if (event.key === "Escape") {
+                  event.preventDefault();
+                  if (query === "") searchRef.current?.blur();
+                  else setQuery("");
+                } else if (event.key === "Enter") {
+                  const first = ordered[0];
+                  if (first !== undefined) openRow(first);
+                }
+              }}
+            />
+
             {chips.length > 1 ? (
               <div
                 className="flex gap-1 overflow-x-auto pb-1"
@@ -530,7 +573,18 @@ export function InboxViewsPage() {
               </div>
             ) : null}
 
-            {rows.length === 0 ? (
+            {allRows.length > 0 && rows.length === 0 ? (
+              <Empty>
+                <EmptyHeader>
+                  <EmptyTitle>
+                    <T>No matching threads</T>
+                  </EmptyTitle>
+                  <EmptyDescription>
+                    <T>Try another project name, folder or thread title.</T>
+                  </EmptyDescription>
+                </EmptyHeader>
+              </Empty>
+            ) : rows.length === 0 ? (
               <Empty>
                 <EmptyHeader>
                   <EmptyTitle>
@@ -553,8 +607,8 @@ export function InboxViewsPage() {
 
             <p className="text-xs text-muted-foreground">
               <T>
-                Keys: 1 to 4 switch view, J and K move, Enter opens, Esc clears. Click a row to open
-                it.
+                Keys: / searches, 1 to 4 switch view, J and K move, Enter opens, Esc clears or
+                closes. Click a row to open it.
               </T>
             </p>
           </WorkspacePageContainer>
