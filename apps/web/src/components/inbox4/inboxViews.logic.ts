@@ -169,6 +169,34 @@ export function rankProjectChips(
     .map((projectKey) => ({ projectKey, open: open.get(projectKey) ?? 0 }));
 }
 
+function foldForSearch(text: string): string {
+  return text
+    .normalize("NFD")
+    .replace(/\p{Diacritic}/gu, "")
+    .replace(/đ/g, "d")
+    .replace(/Đ/g, "D")
+    .toLowerCase();
+}
+
+/**
+ * Whether every word of the query appears in the row's project name, project
+ * folder, thread title or branch, ignoring case and Vietnamese diacritics.
+ */
+export function matchesInboxQuery(
+  row: InboxRow,
+  project: { readonly title: string; readonly workspaceRoot: string } | undefined,
+  query: string,
+): boolean {
+  const words = foldForSearch(query).split(/\s+/).filter(Boolean);
+  if (words.length === 0) return true;
+  const haystack = foldForSearch(
+    [project?.title, project?.workspaceRoot, row.thread.title, row.thread.branch]
+      .filter(Boolean)
+      .join(" "),
+  );
+  return words.every((word) => haystack.includes(word));
+}
+
 /** The next selection for a J/K or arrow press over the visible rows. */
 export function stepSelection(
   keys: readonly string[],
