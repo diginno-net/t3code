@@ -12540,6 +12540,7 @@
   "4ac4425e9c5460e8": "Dieses Element konnte nicht geladen werden.",
   "ac3d04e35a4eb28b": "Inbox-Navigationspfad",
   "6fb0c85fbb29fa23": "Inbox-Ansicht",
+  "aa00f337d4ad9f34": "Nach Projekt, Ordner oder Thread suchen",
   "675ace56292fd9f2": "Nach Projekt filtern",
   "8a331f9ce9dc1bdf": [
     {
@@ -12554,8 +12555,10 @@
   "94493230e3966179": "Aktualisiert",
   "651b713bd967708b": "Inbox",
   "9eda62107551fc6d": "Alle Projekte",
+  "82d19e72f239570e": "Keine passenden Threads",
+  "299d417a7cfcc265": "Versuche einen anderen Projektnamen, Ordner oder Thread-Titel.",
   "1542d2968d2da2c3": "Starte einen Thread in einem Projekt, dann erscheint er hier.",
-  "b498a1650ab98471": "Tasten: 1 bis 4 wechseln die Ansicht, J und K bewegen, Enter öffnet, Esc hebt die Auswahl auf. Klicke auf eine Zeile, um sie zu öffnen.",
+  "3ff0b342474ca014": "Tasten: / sucht, 1 bis 4 wechseln die Ansicht, J und K bewegen, Enter öffnet, Esc hebt die Auswahl auf oder schließt. Klicke auf eine Zeile, um sie zu öffnen.",
   "4b4347a583a51a97": "Braucht dich",
   "e5a832fdf953549d": "Fertig, ungelesen",
   "bb1be6ce6dfa751f": "Gesehen",
