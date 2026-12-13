@@ -120,7 +120,7 @@ export function InboxViewsPage() {
   const searchRef = useRef<HTMLInputElement>(null);
   const threads = useQuietThreadShells();
   const projects = useProjects();
-  const nowMs = Date.parse(useNowMinute());
+  const nowMs = Date.parse(`${useNowMinute()}:00.000Z`);
 
   const [view, setView] = useState<InboxView>(readStoredView);
   const [bucketFilter, setBucketFilter] = useState<InboxBucket | null>(null);

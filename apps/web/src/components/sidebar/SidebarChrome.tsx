@@ -1,4 +1,10 @@
-import { ArrowLeftIcon, ArrowRightIcon, ChartNoAxesColumnIcon, SettingsIcon } from "lucide-react";
+import {
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  ChartNoAxesColumnIcon,
+  InboxIcon,
+  SettingsIcon,
+} from "lucide-react";
 import type { ReactNode } from "react";
 import { T, useGT } from "gt-react";
 import { memo } from "react";
@@ -242,6 +248,10 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
       setOpenMobile(false);
     }
   };
+  const handleInboxClick = () => {
+    closeMobileSidebar();
+    void navigate({ to: "/inbox4" });
+  };
   const handlePullRequestsClick = () => {
     closeMobileSidebar();
     void navigate({
@@ -283,6 +293,11 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
         </SidebarMenuItem>
       ) : (
         <>
+          <SidebarUtilityItem
+            icon={<InboxIcon />}
+            label={gt({ context: "sidebar link to every thread by what it needs" })`Inbox`}
+            onClick={handleInboxClick}
+          />
           <SidebarUtilityItem
             icon={<SettingsIcon />}
             label={gt`Settings`}
