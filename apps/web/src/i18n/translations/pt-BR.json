@@ -23047,5 +23047,30 @@
   "b04d07a7e53f477b": "O modelo do OpenRouter que transcreve seu ditado.",
   "e7099a2abf7a2773": "tts texto para fala ler em voz alta voz reprodução Grok OpenRouter ElevenLabs",
   "9cbfb8fc9be6b579": ["Monitorando os pull requests ", ["references"]],
-  "8aa9ad39cfb09049": "O relay está limitando as atualizações de atividade do agente deste ambiente."
+  "8aa9ad39cfb09049": "O relay está limitando as atualizações de atividade do agente deste ambiente.",
+  "ac3d04e35a4eb28b": "Trilha da caixa de entrada",
+  "6fb0c85fbb29fa23": "Visualização da caixa de entrada",
+  "aa00f337d4ad9f34": "Pesquisar por projeto, pasta ou conversa",
+  "675ace56292fd9f2": "Filtrar por projeto",
+  "8a331f9ce9dc1bdf": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " threads a mais"
+  ],
+  "204167c06dc9fb6e": "Status",
+  "94493230e3966179": "Atualizado",
+  "651b713bd967708b": "Caixa de entrada",
+  "9eda62107551fc6d": "Todos os projetos",
+  "82d19e72f239570e": "Nenhuma conversa corresponde",
+  "299d417a7cfcc265": "Tente outro nome de projeto, pasta ou título de conversa.",
+  "1542d2968d2da2c3": "Inicie uma thread em um projeto e ela aparecerá aqui.",
+  "3ff0b342474ca014": "Teclas: / pesquisa, 1 a 4 trocam a visualização, J e K movem, Enter abre, Esc limpa ou fecha. Clique em uma linha para abri-la.",
+  "4b4347a583a51a97": "Precisa de você",
+  "e5a832fdf953549d": "Concluído, não lido",
+  "bb1be6ce6dfa751f": "Visto",
+  "8542eed2eb4b7c54": "Lista",
+  "0de1725e6e5341ad": "Tabela",
+  "8bd7c4a230951341": "Quadro"
 }

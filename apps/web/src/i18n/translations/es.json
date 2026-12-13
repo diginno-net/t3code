@@ -23031,5 +23031,30 @@
   "b04d07a7e53f477b": "El modelo de OpenRouter que transcribe tu dictado.",
   "e7099a2abf7a2773": "tts texto a voz hablar leer en voz alta voz reproducción Grok OpenRouter ElevenLabs",
   "9cbfb8fc9be6b579": ["Siguiendo las solicitudes de incorporación ", ["references"]],
-  "8aa9ad39cfb09049": "El relay está limitando las actualizaciones de actividad del agente de este entorno."
+  "8aa9ad39cfb09049": "El relay está limitando las actualizaciones de actividad del agente de este entorno.",
+  "ac3d04e35a4eb28b": "Ruta de la bandeja",
+  "6fb0c85fbb29fa23": "Vista de la bandeja",
+  "aa00f337d4ad9f34": "Buscar por proyecto, carpeta o hilo",
+  "675ace56292fd9f2": "Filtrar por proyecto",
+  "8a331f9ce9dc1bdf": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " hilos más"
+  ],
+  "204167c06dc9fb6e": "Estado",
+  "94493230e3966179": "Actualizado",
+  "651b713bd967708b": "Bandeja",
+  "9eda62107551fc6d": "Todos los proyectos",
+  "82d19e72f239570e": "No hay hilos que coincidan",
+  "299d417a7cfcc265": "Prueba con otro nombre de proyecto, carpeta o título de hilo.",
+  "1542d2968d2da2c3": "Inicia un hilo en un proyecto y aparecerá aquí.",
+  "3ff0b342474ca014": "Teclas: / busca, 1 a 4 cambian la vista, J y K mueven, Intro abre, Esc borra o cierra. Haz clic en una fila para abrirla.",
+  "4b4347a583a51a97": "Te necesita",
+  "e5a832fdf953549d": "Terminado, sin leer",
+  "bb1be6ce6dfa751f": "Visto",
+  "8542eed2eb4b7c54": "Lista",
+  "0de1725e6e5341ad": "Tabla",
+  "8bd7c4a230951341": "Tablero"
 }

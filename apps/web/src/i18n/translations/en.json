@@ -22745,5 +22745,30 @@
   "b04d07a7e53f477b": "The OpenRouter model that transcribes your dictation.",
   "e7099a2abf7a2773": "tts text to speech speak read aloud Grok OpenRouter ElevenLabs voice playback",
   "9cbfb8fc9be6b579": ["Watching pull requests ", ["references"]],
-  "8aa9ad39cfb09049": "Relay is limiting agent activity updates from this environment."
+  "8aa9ad39cfb09049": "Relay is limiting agent activity updates from this environment.",
+  "ac3d04e35a4eb28b": "Inbox breadcrumb",
+  "6fb0c85fbb29fa23": "Inbox view",
+  "aa00f337d4ad9f34": "Search by project, folder or thread",
+  "675ace56292fd9f2": "Filter by project",
+  "8a331f9ce9dc1bdf": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " more threads"
+  ],
+  "204167c06dc9fb6e": "Status",
+  "94493230e3966179": "Updated",
+  "651b713bd967708b": "Inbox",
+  "9eda62107551fc6d": "All projects",
+  "82d19e72f239570e": "No matching threads",
+  "299d417a7cfcc265": "Try another project name, folder or thread title.",
+  "1542d2968d2da2c3": "Start a thread in a project and it shows up here.",
+  "3ff0b342474ca014": "Keys: / searches, 1 to 4 switch view, J and K move, Enter opens, Esc clears or closes. Click a row to open it.",
+  "4b4347a583a51a97": "Needs you",
+  "e5a832fdf953549d": "Finished, unread",
+  "bb1be6ce6dfa751f": "Seen",
+  "8542eed2eb4b7c54": "List",
+  "0de1725e6e5341ad": "Table",
+  "8bd7c4a230951341": "Board"
 }
