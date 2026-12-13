@@ -17295,7 +17295,12 @@
     [
       "count",
       "plural",
-      { "few": "sekundy", "many": "sekund", "one": "sekunda", "other": "sekundy" }
+      {
+        "few": "sekundy",
+        "many": "sekund",
+        "one": "sekunda",
+        "other": "sekundy"
+      }
     ]
   ],
   "ec045fc4902f8611": "Interwał sprawdzania stanu dostawcy",
@@ -25068,5 +25073,31 @@
   "020d18c320e5dd3f": "Przenieś niżej",
   "f706aecb14cff5d5": ["Wejście: ", ["tokens"], ", ", ["cached"], " z pamięci podręcznej"],
   "4dfea773d58f15a8": ["Wejście: ", ["tokens"]],
-  "a9de1f058a7e1f55": ["Wyjście: ", ["tokens"]]
+  "a9de1f058a7e1f55": ["Wyjście: ", ["tokens"]],
+  "ac3d04e35a4eb28b": "Ścieżka skrzynki",
+  "6fb0c85fbb29fa23": "Widok skrzynki",
+  "aa00f337d4ad9f34": "Szukaj według projektu, folderu lub wątku",
+  "675ace56292fd9f2": "Filtruj według projektu",
+  "8a331f9ce9dc1bdf": [
+    "Jeszcze ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " wątków"
+  ],
+  "204167c06dc9fb6e": "Stan",
+  "94493230e3966179": "Zaktualizowano",
+  "651b713bd967708b": "Skrzynka",
+  "9eda62107551fc6d": "Wszystkie projekty",
+  "82d19e72f239570e": "Brak pasujących wątków",
+  "299d417a7cfcc265": "Spróbuj innej nazwy projektu, folderu lub tytułu wątku.",
+  "1542d2968d2da2c3": "Rozpocznij wątek w projekcie, a pojawi się tutaj.",
+  "3ff0b342474ca014": "Klawisze: / wyszukuje, 1–4 zmieniają widok, J i K przesuwają, Enter otwiera, Esc czyści lub zamyka. Kliknij wiersz, aby go otworzyć.",
+  "4b4347a583a51a97": "Czeka na ciebie",
+  "e5a832fdf953549d": "Ukończone, nieprzeczytane",
+  "bb1be6ce6dfa751f": "Przejrzane",
+  "8542eed2eb4b7c54": "Lista",
+  "0de1725e6e5341ad": "Tabela",
+  "8bd7c4a230951341": "Tablica"
 }
