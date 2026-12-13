@@ -1,7 +1,10 @@
 import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/models";
 import { msg } from "gt-react";
 
-import { hasUnseenCompletion, resolveSidebarThreadStatus } from "../Sidebar.logic";
+import {
+  hasUnseenCompletion,
+  resolveThreadListStatus,
+} from "@t3tools/client-runtime/state/thread-status";
 
 /** What a thread asks of the user, in the order the page lists them. */
 export type InboxBucket = "needs" | "working" | "unread" | "read";
@@ -51,7 +54,7 @@ export interface InboxProjectCard {
  * unread; everything else is seen.
  */
 export function inboxBucketOf(thread: EnvironmentThreadShell): InboxBucket {
-  const status = resolveSidebarThreadStatus(thread);
+  const status = resolveThreadListStatus(thread);
   switch (status) {
     case "approval":
     case "input":
